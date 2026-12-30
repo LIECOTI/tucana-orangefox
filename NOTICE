@@ -1,5 +1,6 @@
 tucana-orangefox
 Copyright 2025-2026 LIECOTI
+Copyright 2026 kgursu (Gursu-Bilisim)
 
 This project contains code under multiple licenses:
 
@@ -8,8 +9,49 @@ This project contains code under multiple licenses:
    See LICENSE file for details.
 
 2. OrangeFox / TWRP Source Patches (recovery-patches/):
-   Licensed under the GNU General Public License, Version 3 or later (GPL-3.0-or-later).
-   See recovery-patches/COPYING for details.
+   bootable_recovery.diff is licensed under the GNU General Public License,
+   Version 3 or later (GPL-3.0-or-later), see recovery-patches/COPYING.
+   system_vold.diff is licensed under the Apache License, Version 2.0, like
+   the TeamWin android_system_vold it applies to.
+   See recovery-patches/README.md for the details of both.
 
 3. Proprietary Qualcomm & Xiaomi Vendor Binaries (recovery/root/):
    All rights reserved by Qualcomm and Xiaomi.
+
+This repository builds on the work of others. Their parts keep their own
+authors and licenses:
+
+* Gursu-Bilisim/tucana-orangefox
+  https://github.com/Gursu-Bilisim/tucana-orangefox
+  Apache License 2.0. recovery/root/init.recovery.qcom.rc,
+  recovery/root/vendor/etc/vintf/manifest.xml, and the decryption, USB,
+  battery and display changes made to the build configuration; the source
+  patches in recovery-patches/ (licenses under 2. above). The same source tree
+  also builds the bramble, jackpotlte and gts7xlwifi recoveries of
+  Gursu-Bilisim, so the patches include the changes made for those devices.
+
+* QCOM decryption scripts (used at build time, not copied here)
+  TeamWin android_device_qcom_twrp-common, branch android-12.1
+  https://github.com/TeamWin/android_device_qcom_twrp-common
+  Copyright (C) 2020 Captain_Throwback, Apache License 2.0
+
+* recovery/root/init.recovery.usb.rc
+  Based on TeamWin android_device_asus_sm8350-common, branch android-12.1
+  https://github.com/TeamWin/android_device_asus_sm8350-common
+  Copyright (c) 2011-2016, The Linux Foundation. BSD 3-Clause license; the
+  original notice is kept at the top of the file.
+
+* kernel, dtb.img, and the dtbo.img downloaded by the workflow
+  Prebuilt from the LineageOS 23.2 tucana boot and dtbo images
+  (Linux 4.14.357-openela-perf-ge03e5ba22586). GPL-2.0.
+  Source: https://github.com/LineageOS/android_kernel_xiaomi_sm6150
+  branch lineage-23.2, commit e03e5ba22586be70673afb5d3c3f70510524e658
+
+* recovery/root/system/bin/qseecomd,
+  recovery/root/system/bin/android.hardware.keymaster@4.1-service-qti,
+  recovery/root/system/bin/android.hardware.gatekeeper@1.0-service-qti,
+  recovery/root/vendor/lib64/*, recovery/root/vendor/etc/gpfspath_oem_config.xml
+  Proprietary Qualcomm and Xiaomi vendor files, taken unmodified from the
+  tucana vendor image so that the recovery can reach the device's keymaster.
+  They are not covered by this repository's license; all rights remain with
+  their owners.
