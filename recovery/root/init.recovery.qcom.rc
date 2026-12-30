@@ -5,7 +5,7 @@ on fs
     symlink /dev/block/platform/soc/1d84000.ufshc /dev/block/bootdevice
 
 on init
-    setprop prepdecrypt.setpatch true
+    setprop prepdecrypt.setpatch false
     setprop sys.usb.controller a600000.dwc3
     setprop sys.usb.configfs 1
     mkdir /tmp/misc 0700 root root
