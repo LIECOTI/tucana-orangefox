@@ -42,10 +42,11 @@ jobs:
         curl -fL -o dtbo.img "https://lineageos.tetaneutral.net/full/tucana/20261102/dtbo.img"
         ls -lh dtbo.img
 
-    - name: Apply recovery patch
+    - name: Apply recovery patches
       run: |
-        cd ~/fox_12.1/bootable/recovery
-        git apply ../../device/xiaomi/tucana/recovery-patches/bootable_recovery.diff
+        P=~/fox_12.1/device/xiaomi/tucana/recovery-patches
+        git -C ~/fox_12.1/bootable/recovery apply "$P/bootable_recovery.diff"
+        git -C ~/fox_12.1/system/vold apply "$P/system_vold.diff"
 
     - name: Build OrangeFox
       run: |
