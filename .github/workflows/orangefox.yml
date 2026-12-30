@@ -39,8 +39,8 @@ jobs:
     - name: Download DTBO image
       run: |
         cd ~/fox_12.1/device/xiaomi/tucana
-        curl -fL -o dtbo.img "https://lineageos.tetaneutral.net/full/tucana/20261102/dtbo.img"
-        ls -lh dtbo.img
+        curl -fL -o dtbo.img "https://lineageos.tetaneutral.net/full/tucana/20261228/dtbo.img"
+        echo "95f6ca2700fc9ec3a146c1855546b7a7826eff218ed5a0de7cf108d373d5caf5  dtbo.img" | sha256sum -c
 
     - name: Apply recovery patches
       run: |
